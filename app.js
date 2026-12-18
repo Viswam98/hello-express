@@ -8,7 +8,7 @@ app.get('/', (req, res) => {
 
 app.get('/api/hello', (req, res) => {
   const name = req.query.name || 'world';
-  res.json({ message: `Hello, ${name}! How are you doing today???` });
+  res.json({ message: `Hello, ${name}!` });
 });
 
 app.listen(port, '0.0.0.0', () => {
