@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hello Express</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 540px; margin: 4rem auto; padding: 0 1rem; }
+      form { display: flex; gap: 0.5rem; }
+      input, button { padding: 0.6rem 0.8rem; font-size: 1rem; }
+      pre { background: #f4f4f5; padding: 1rem; border-radius: 6px; margin-top: 1rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Greetings...</h1>
+    <form id="greet-form">
+      <input id="name-input" type="text" placeholder="Enter a name" value="Abhi" required />
+      <button type="submit">Call /api/hello</button>
+    </form>
+    <pre id="result">Waiting...</pre>
+
+    <script>
+      const form = document.getElementById('greet-form');
+      const input = document.getElementById('name-input');
+      const result = document.getElementById('result');
+
+      async function greet(name) {
+        const res = await fetch(`/api/hello?name=${encodeURIComponent(name)}`);
+        const data = await res.json();
+        result.textContent = JSON.stringify(data, null, 2);
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        greet(input.value.trim());
+      });
+
+      greet(input.value);
+    </script>
+  </body>
+</html>
