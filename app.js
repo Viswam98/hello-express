@@ -11,6 +11,6 @@ app.get('/api/hello', (req, res) => {
   res.json({ message: `Hello, ${name}!` });
 });
 
-app.listen(port, '0.0.0.0', () => {
+app.listen(port, '127.0.0.1', () => {
   console.log(`Server listening on http://0.0.0.0:${port}`);
 });
