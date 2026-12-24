@@ -12,7 +12,7 @@ app.get('/', (req, res) => {
 app.get('/api/hello', (req, res) => {
   const name = req.query.name || 'world';
   console.log(`Generated greetings for ${name}`)
-  res.json({ message: `Hello, ${name}!` });
+  res.json({ message: `Hello, ${name}!!!` });
 });
 
 app.listen(port, '127.0.0.1', () => {
