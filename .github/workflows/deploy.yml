@@ -18,8 +18,9 @@ jobs:
           script: |
             set -e
             cd /home/ec2-user/hello-express
-            git pull origin master
-            npm install --omit=dev
+            git fetch origin master
+            git reset --hard origin/master
+            npm ci
             npm run build
             sudo systemctl restart hello-express.service
             sudo systemctl status hello-express.service --no-pager
